@@ -33,12 +33,17 @@ on:
         required: false
         default: true
         type: boolean
+      RUNNER:
+        description: 'Runner label for the scan job (example: the caller passes vars.RUNS_ON). Empty means ubuntu-24.04.'
+        required: false
+        default: ''
+        type: string
 
 name: Scan project with SonarQube scanner
 jobs:
   run-sonar-checks:
     name: Run sonar checks
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.RUNNER != '' && inputs.RUNNER || 'ubuntu-24.04' }}
     steps:  
     - uses: actions/checkout@v4
       with:
