@@ -22,7 +22,7 @@ on:
 name: Scan project with SonarQube scanner
 jobs:
   sonar-scan:
-    runs-on: self-hosted
+    runs-on: ${{ vars.RUNS_ON_LARGE || vars.RUNS_ON || 'self-hosted' }}
     env:
       GIT_LFS_PATH: ${{ inputs.GIT_LFS_PATH }}
     steps:  
