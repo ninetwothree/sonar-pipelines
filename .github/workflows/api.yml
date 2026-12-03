@@ -43,7 +43,9 @@ jobs:
       env:
         NPM_CONFIG_LEGACY_PEER_DEPS: ${{ inputs.NPM_CONFIG_LEGACY_PEER_DEPS }}
       run: |
-        npm install
+        if [ -f yarn.lock ]; then corepack enable && yarn install --immutable
+        elif [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile
+        else npm install; fi
         bash -c 'npm run lint-exporter || :'
     
     - name: SonarQube Scan
