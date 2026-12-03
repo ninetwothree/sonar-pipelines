@@ -34,7 +34,7 @@ jobs:
   run-pre-commit:
     if: ${{ inputs.RUN_PRECOMMIT }}
     name: Run pre-commit checks
-    runs-on: ${{ vars.RUNS_ON_LARGE || vars.RUNS_ON || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-24.04' }}
     container:
       image: ghcr.io/antonbabenko/pre-commit-terraform:latest
     steps:
@@ -53,7 +53,7 @@ jobs:
       run: pre-commit run -a
   run-sonar-checks:
     name: Run sonar checks
-    runs-on: ${{ vars.RUNS_ON_LARGE || vars.RUNS_ON || 'ubuntu-24.04' }}
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-24.04' }}
     steps:
     - uses: actions/checkout@v4
       with:

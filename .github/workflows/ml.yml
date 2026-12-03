@@ -29,7 +29,7 @@ name: Scan project with SonarQube scanner
 jobs:
   build:
     name: Run checks
-    runs-on: ${{ vars.RUNS_ON_LARGE || vars.RUNS_ON || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNS_ON || 'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@v4
       with:
